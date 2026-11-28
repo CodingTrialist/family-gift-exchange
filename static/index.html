@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Gift Exchange</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Organizer Edition · Up to 20 Members</span>
+        <h1>Family Gift Exchange</h1>
+        <p class="subtitle">
+          Fair gift matching that respects spouses, parents &amp; children (both ways),
+          and last year's history — with one-click reruns whenever you need a fresh draw.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <button id="btn-load-sample" type="button" class="btn btn-secondary">
+          Load Sample Family
+        </button>
+        <label class="btn btn-ghost file-btn" for="input-import-json">
+          Import JSON
+          <input id="input-import-json" type="file" accept="application/json,.json" hidden />
+        </label>
+        <button id="btn-clear-all" type="button" class="btn btn-ghost danger-text">
+          Clear All
+        </button>
+      </div>
+    </header>
+
+    <div id="import-history-banner" class="banner hidden" role="status">
+      <div class="banner-text">
+        <strong>Saved draw found!</strong>
+        Would you like to set the saved draw as everyone's <em>last year's recipient</em>?
+      </div>
+      <div class="banner-actions">
+        <button id="btn-apply-imported-history" type="button" class="btn btn-primary btn-sm">
+          Apply as Last Year
+        </button>
+        <button id="btn-dismiss-banner" type="button" class="btn btn-ghost btn-sm">
+          Dismiss
+        </button>
+      </div>
+    </div>
+
+    <main class="workspace">
+      <!-- Left Column: Family Builder -->
+      <section class="panel roster-panel" aria-labelledby="roster-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="roster-heading">1. Family Members</h2>
+            <p class="panel-hint">Add everyone participating, then link spouses, children, and optional last-year matches.</p>
+          </div>
+          <span id="member-counter" class="counter-pill">0 / 20</span>
+        </div>
+
+        <form id="add-member-form" class="add-form" autocomplete="off">
+          <label for="input-member-name" class="sr-only">Family member name</label>
+          <input
+            id="input-member-name"
+            type="text"
+            maxlength="40"
+            placeholder="Add a family member (e.g. Elena)"
+            required
+          />
+          <button id="btn-add-member" type="submit" class="btn btn-primary">
+            + Add Member
+          </button>
+        </form>
+        <p id="form-error" class="inline-error hidden" role="alert"></p>
+
+        <div id="member-list" class="member-list"></div>
+
+        <div id="empty-roster" class="empty-state">
+          <div class="empty-icon" aria-hidden="true">🎁</div>
+          <h3>Start building your family list</h3>
+          <p>
+            Add at least 2 people above (up to 20), or click
+            <strong>Load Sample Family</strong> to try an 8-person multi-generational example.
+          </p>
+        </div>
+      </section>
+
+      <!-- Right Column: Organizer Draw & Results -->
+      <section class="panel draw-panel" aria-labelledby="draw-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="draw-heading">2. Organizer Draw</h2>
+            <p class="panel-hint">
+              Don't have last year's history? Rerun anytime, or flag any repeat match directly in the results.
+            </p>
+          </div>
+          <span id="draw-badge" class="counter-pill accent hidden">Draw #1</span>
+        </div>
+
+        <div class="draw-controls">
+          <button id="btn-run-draw" type="button" class="btn btn-primary btn-lg">
+            Run Gift Exchange
+          </button>
+          <button id="btn-rerun-draw" type="button" class="btn btn-accent btn-lg hidden">
+            ↻ Rerun Analysis
+          </button>
+        </div>
+
+        <div id="draw-error" class="alert-box error hidden" role="alert"></div>
+
+        <div id="results-area" class="results-area hidden">
+          <div class="results-toolbar">
+            <span class="results-caption">Click <strong>Had them last year</strong> on any row to exclude that pair and rerun.</span>
+          </div>
+
+          <ul id="results-list" class="results-list"></ul>
+
+          <div class="export-bar">
+            <button id="btn-copy-results" type="button" class="btn btn-secondary btn-sm">
+              Copy List
+            </button>
+            <button id="btn-export-json" type="button" class="btn btn-secondary btn-sm">
+              Save JSON for Next Year
+            </button>
+            <button id="btn-clear-history" type="button" class="btn btn-ghost btn-sm">
+              Reset Last-Year Flags
+            </button>
+          </div>
+        </div>
+
+        <div id="empty-results" class="empty-state compact">
+          <p>
+            Once you have your family members set up, click <strong>Run Gift Exchange</strong>
+            to generate a valid assignment.
+          </p>
+        </div>
+
+        <aside class="rules-card">
+          <h3>Active Matching Rules</h3>
+          <ul>
+            <li><strong>No self-gifting:</strong> nobody draws their own name.</li>
+            <li><strong>Spouses:</strong> cannot give to each other (both ways).</li>
+            <li><strong>Parents &amp; Children:</strong> cannot give to each other (both ways).</li>
+            <li><strong>Last year's match:</strong> nobody repeats who they gave to last year.</li>
+          </ul>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

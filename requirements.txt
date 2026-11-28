@@ -1,0 +1,4 @@
+# No third-party packages are required to run locally (`python3 app.py`).
+# Gunicorn is only needed when publishing the WSGI app to a web host
+# such as Render, Railway, Fly.io, or Google Cloud Run.
+gunicorn>=22.0.0

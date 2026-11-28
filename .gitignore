@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+family_exchange.json
+family-gift-exchange-*.json
